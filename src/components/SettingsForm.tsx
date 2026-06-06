@@ -12,13 +12,20 @@ export function SettingsForm() {
       username: (value) => (value.length < 3 ? 'שם משתמש חייב להיות לפחות 3 תווים' : null),
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'אימייל לא תקין'),
     },
+    // do not validate on change to avoid excessive validation while typing, but validate on blur
+      validateInputOnChange: true,
+      validateInputOnBlur: true,
+      
   });
+  const valuesChanges = form.isDirty()
+  console.log('Form values changed:', valuesChanges);
 
   return (
     <Box component="form" onSubmit={form.onSubmit((values) => console.log(values))}>
       <TextInput
         label="שם משתמש"
         placeholder="הכנס שם משתמש"
+        mt="md"
         {...form.getInputProps('username')}
       />
 
